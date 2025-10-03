@@ -1,0 +1,173 @@
+/* Custom Fonts */
+@font-face {
+  font-family: "DMSans-Regular";
+  src: url("../assets/fonts/DMSans-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DMSans-Bold";
+  src: url("../assets/fonts/DMSans-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins-Regular";
+  src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins-SemiBold";
+  src: url("../assets/fonts/Poppins-SemiBold.ttf") format("truetype");
+}
+
+/* Base */
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: "DMSans-Regular", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+}
+
+/* Initial screen */
+.logo {
+  width: 120px;
+  margin-bottom: 0px;
+}
+.team21 {
+  font-family: "DMSans-Bold";
+  font-size: 16px;
+  color: #7B95B7;
+  margin: 5px 0;
+}
+.subtitle {
+  font-family: "DMSans-Regular";
+  font-size: 14px;
+  color: #7B95B7;
+  margin: 5px 0 20px;
+}
+.login-btn {
+  background: #FFC300;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  color: #000;
+  font-family: "DMSans-Bold";
+  font-size: 14px;
+  cursor: pointer;
+}
+.login-btn:hover {
+  background: #e6ad00;
+}
+
+/* Login form (hidden by default) */
+.login-card {
+  display: none;
+  background: #fff;
+  padding: 30px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 300px;
+  text-align: left;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* animation base state */
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+.login-card.show {
+  display: block;
+  animation: fadeSlideIn 0.4s ease forwards;
+}
+
+/* Fade + slide + scale animation */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-title {
+  font-family: "Poppins-SemiBold";
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Form layout */
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-family: "Poppins-Regular";
+  font-size: 13px;
+  color: #333;
+  display: block;
+}
+
+/* Inputs */
+input[type="email"], 
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: "Poppins-Regular";
+  box-sizing: border-box;
+}
+
+input:focus {
+  border-color: #D1E9FF;
+  outline: none;
+  box-shadow: 0 0 6px rgba(209, 233, 255, 0.8);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Password eye toggle */
+.password-wrapper {
+  position: relative;
+}
+.password-wrapper input {
+  padding-right: 40px; /* space for icon */
+}
+.password-wrapper i {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #888;
+  transition: color 0.3s ease;
+}
+.password-wrapper i.active {
+  color: #1570EF; /* highlight when active */
+}
+
+/* Submit button */
+.login-submit {
+  background: #1570EF;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  width: 100%;
+  font-family: "Poppins-SemiBold";
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.login-submit:hover {
+  background: #0d59c5;
+}

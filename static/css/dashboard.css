@@ -1,0 +1,247 @@
+/* ============================= */
+/*        Custom Fonts           */
+/* ============================= */
+@font-face {
+  font-family: "Inter-Medium";
+  src: url("../assets/fonts/Inter_18pt-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter-SemiBold";
+  src: url("../assets/fonts/Inter_18pt-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Akatab-Bold";
+  src: url("../assets/fonts/Akatab-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Akatab-Regular";
+  src: url("../assets/fonts/Akatab-Regular.ttf") format("truetype");
+}
+
+/* ============================= */
+/*        Base Layout            */
+/* ============================= */
+body {
+  margin: 0;
+  font-family: "Inter-Medium", sans-serif;
+  display: grid;
+  grid-template-rows: 60px auto;
+  height: 100vh;
+  background: #fff;
+  color: #000;
+  overflow: hidden; /* remove scroll */
+}
+
+/* ============================= */
+/*        Navbar                 */
+/* ============================= */
+.navbar {
+  grid-row: 1 / 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #ddd;
+  background: #fff;
+}
+.nav-left, .nav-center, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-icon {
+  width: 24px;
+  height: 24px;
+}
+.username {
+  font-family: "Inter-Medium";
+}
+.nav-logo {
+  width: 50px;
+  height: 50px;
+}
+.nav-title {
+  font-family: "Inter-SemiBold";
+  font-size: 16px;
+}
+.time {
+  font-family: "Inter-Medium";
+  font-size: 18px;
+}
+
+/* ============================= */
+/*        Main Wrapper           */
+/* ============================= */
+.main-wrapper {
+  grid-row: 2 / 3;
+  display: grid;
+  grid-template-columns: 1fr 220px; /* main content + sidebar */
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ============================= */
+/*        Main Content           */
+/* ============================= */
+.main-content {
+  padding: 15px;
+}
+
+/* Scanner Box */
+.scanner-box {
+  position: relative;
+  width: 100%;
+  height: 380px; /* slightly shorter to fit sidebar */
+  background: #ccc;
+  border-radius: 6px;
+  margin: 0 auto 10px auto;
+  box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+#videoFeed {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+  display: none;
+}
+
+/* Zoom Control */
+.zoom-control {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.zoom-control input[type="range"] {
+  width: 120px;
+  cursor: pointer;
+}
+
+/* ============================= */
+/*        Sidebar                */
+/* ============================= */
+.sidebar {
+  background: #fff;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px; /* reduced */
+  height: 100%;
+  box-sizing: border-box;
+}
+.btn-start {
+  background: #FFC300;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: "Akatab-Bold";
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 8px;
+  width: 100%;
+}
+.btn-reports {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: "Akatab-Regular";
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+/* Sidebar Stats */
+.sidebar-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  flex-grow: 1;
+  justify-content: center;
+}
+.stat-card {
+  background: #E9F6FF;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+.stat-card p {
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+.stat-card h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Sidebar Bottom */
+.sidebar-bottom {
+  text-align: center;
+  margin-top: 8px;
+}
+.side-logo {
+  width: 40px;
+  height: 40px;
+  margin-top: 5px;
+}
+.sidebar-bottom p {
+  font-family: "Inter-SemiBold";
+  font-size: 13px;
+  margin-top: -2px;
+}
+
+/* ============================= */
+/*   Responsive Fix 800x480      */
+/* ============================= */
+@media (max-width: 800px) and (max-height: 480px) {
+  .main-wrapper {
+    grid-template-columns: 1fr 200px;
+  }
+
+  .main-content {
+    padding: 10px;
+  }
+
+  .scanner-box {
+    width: 95%;
+    height: 300px; /* smaller for compact view */
+  }
+
+  .zoom-control {
+    bottom: 6px;
+    left: 6px;
+    padding: 4px 6px;
+  }
+  .zoom-control input[type="range"] {
+    width: 90px;
+  }
+
+  .btn-start,
+  .btn-reports {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .sidebar-stats {
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 10px;
+  }
+  .stat-card h2 {
+    font-size: 14px;
+  }
+
+  .side-logo {
+    width: 35px;
+    height: 35px;
+  }
+}
