@@ -5,6 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Team21</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <style>
+    /* ===== Modal Styles ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 600px;   /* smaller width */
+      max-height: 80vh;   /* keep it compact */
+      overflow-y: auto;   /* scroll if too tall */
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+    .close-btn {
+      float: right;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #555;
+    }
+    .close-btn:hover {
+      color: #000;
+    }
+    .reports-table {
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .reports-table table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px; /* slightly smaller */
+    }
+    .reports-table th, .reports-table td {
+      border: 1px solid #ddd;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .reports-table th {
+      background: #f9f9f9;
+      font-size: 13px;
+    }
+    .status-clear { color: green; font-weight: bold; }
+    .status-alert { color: red; font-weight: bold; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 <body>
   <!-- Top Navbar -->
@@ -14,8 +74,8 @@
       <span class="username">Joram Gomez</span>
     </div>
     <div class="nav-center">
-      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="nav-logo">
-      <span class="nav-title">X-Ray Scan</span>
+      <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="Logo" class="nav-logo">
+      <span class="nav-title">P-Scan</span>
     </div>
     <div class="nav-right">
       <span class="time" id="currentTime">--:--</span>
@@ -38,9 +98,9 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <button class="btn-start" id="startBtn">START</button>
-      <button class="btn-reports">Reports</button>
+      <button class="btn-reports" id="openReports">Reports</button>
 
-      <!-- Stats moved here -->
+      <!-- Stats -->
       <div class="sidebar-stats">
         <div class="stat-card">
           <p>Total Scans:</p>
@@ -57,10 +117,40 @@
       </div>
 
       <div class="sidebar-bottom">
-        <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="Logo" class="side-logo">
-        <p>SCANNER</p>
+        <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="Logo" class="side-logo">
+        <p>P-Scan</p>
       </div>
     </aside>
+  </div>
+
+  <!-- ===== Reports Modal ===== -->
+  <div id="reportsModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h3 style="margin-top:0;">Reports</h3>
+      
+      <div class="reports-table">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Date</th>
+              <th>Total Scans</th>
+              <th>Active Alerts</th>
+              <th>Avg. Confidence</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- ✅ Button moved below table -->
+      <button onclick="window.location.href='/download_csv'" 
+        style="margin-top:10px; padding:5px 10px; border:none; background:#ffc300; color:white; border-radius:6px; cursor:pointer; font-size:13px;">
+        ⬇ Download CSV
+      </button>
+    </div>
   </div>
 
   <!-- Scripts -->
@@ -123,6 +213,41 @@
     }
     setInterval(updateTime, 1000);
     updateTime();
+
+    // ===== Modal functionality =====
+    const reportsModal = document.getElementById("reportsModal");
+    const openReports = document.getElementById("openReports");
+    const closeModal = document.getElementById("closeModal");
+
+    openReports.onclick = () => reportsModal.style.display = "flex";
+    closeModal.onclick = () => reportsModal.style.display = "none";
+    window.onclick = (e) => {
+      if (e.target === reportsModal) reportsModal.style.display = "none";
+    };
+
+    // ===== Fetch reports dynamically =====
+    openReports.addEventListener("click", () => {
+      fetch("/reports")
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.getElementById("reportsTableBody");
+          tbody.innerHTML = "";
+          data.forEach(row => {
+            const statusClass = row.status === "Alert" ? "status-alert" : "status-clear";
+            const statusText = row.status === "Alert" ? "❌ Alert" : "✅ Clear";
+            tbody.innerHTML += `
+              <tr>
+                <td>${row.user}</td>
+                <td>${row.date}</td>
+                <td>${row.total_scans}</td>
+                <td>${row.active_alerts}</td>
+                <td>${row.avg_confidence}%</td>
+                <td class="${statusClass}">${statusText}</td>
+              </tr>
+            `;
+          });
+        });
+    });
   </script>
 </body>
 </html>

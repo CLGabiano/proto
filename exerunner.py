@@ -9,7 +9,7 @@ import os
 # =========================
 # SETTINGS
 # =========================
-PROJECT_DIR = r"C:\system_proto"
+PROJECT_DIR = r"C:\Users\Leonard Gabiano\system_proto_leo\prototype_system"
 APP_PATH = os.path.join(PROJECT_DIR, "app.py")
 FLASK_URL = "http://127.0.0.1:5000/dashboard"
 
